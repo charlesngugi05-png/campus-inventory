@@ -1,13 +1,21 @@
 # Campus Inventory System
 
-A small web app that tracks school equipment: what exists, who has borrowed it, and what is overdue.
+A modern web app that tracks school equipment: what exists, who has borrowed it, and what is overdue.
 Built by Charles Ngugi with PHP and MySQL.
 
+![Dashboard](docs/screenshots/dashboard.png)
+
 ## Features
-- Admin login (passwords stored as hashes) with a one-time setup page
-- Add, search and remove equipment
-- Check items out to a borrower with a due date, and mark them returned
-- Dashboard counts: total, available, on loan and overdue
+- A sign-in page designed as a hanging asset tag, with hashed passwords and a one-time setup page
+- **Dashboard** with a summary band (available, on loan, overdue), items needing attention, returns due this week, a visual shelf of categories and recent activity
+- **Equipment** register: add, search and remove items
+- **Loans**: check items out with a due date, mark them returned, and see overdue items flagged
+- Black, gold and white design with a top navigation bar that works on phones
+
+## Screenshots
+| Sign in | Equipment | Loans |
+|---|---|---|
+| ![](docs/screenshots/login.png) | ![](docs/screenshots/equipment.png) | ![](docs/screenshots/loans.png) |
 
 ## Built with
 PHP (PDO) · MySQL · HTML · CSS · XAMPP
@@ -27,5 +35,11 @@ PHP (PDO) · MySQL · HTML · CSS · XAMPP
 - Passwords: `password_hash` and `password_verify`, and the session ID is renewed at login.
 - Loans use database transactions so an item's status and its loan record never disagree.
 
+## Pages
+`login.php` · `dashboard.php` · `equipment.php` · `loans.php` · `setup.php` (first run only)
+
 ## Database
 `users` · `equipment` · `loans` (a loan belongs to one equipment item)
+
+## Author
+Charles Ngugi · [GitHub](https://github.com/charlesngugi05-png) · charlesngugi05@gmail.com

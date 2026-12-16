@@ -30,18 +30,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $avail = $pdo->query("SELECT id, asset_tag, name FROM equipment WHERE status = 'available' ORDER BY name")->fetchAll();
 $open  = $pdo->query('SELECT l.*, e.asset_tag, e.name FROM loans l JOIN equipment e ON e.id = l.equipment_id WHERE l.returned_on IS NULL ORDER BY l.due_on')->fetchAll();
 $hist  = $pdo->query('SELECT l.*, e.asset_tag, e.name FROM loans l JOIN equipment e ON e.id = l.equipment_id WHERE l.returned_on IS NOT NULL ORDER BY l.returned_on DESC, l.id DESC LIMIT 10')->fetchAll();
-head('Loans'); ?>
-<h1>Loans</h1>
+layout_start('Loans', 'loans'); ?>
 <?php if ($msg): ?><p class="alert ok"><?= e($msg) ?></p><?php endif; ?>
 <?php if ($err): ?><p class="alert err"><?= e($err) ?></p><?php endif; ?>
-<div class="card"><h2>Check out an item</h2>
+<div class="card" id="checkout"><h2>Check out an item</h2>
 <?php if (!$avail): ?><p class="muted">No items are available right now.</p><?php else: ?>
 <form method="post" class="grid"><?= csrf_field() ?><input type="hidden" name="action" value="checkout">
 <label>Item<select name="equipment_id" required><option value="">Choose…</option>
 <?php foreach ($avail as $a): ?><option value="<?= (int)$a['id'] ?>"><?= e($a['asset_tag'] . ' · ' . $a['name']) ?></option><?php endforeach; ?></select></label>
 <label>Borrower<input name="borrower" required></label>
 <label>Due back<input type="date" name="due_on" min="<?= date('Y-m-d') ?>" required></label>
-<button>Check out</button></form><?php endif; ?></div>
+<button class="btn">Check out</button></form><?php endif; ?></div>
 <div class="card"><h2>Currently on loan</h2><div class="scroll"><table><thead><tr><th>Item</th><th>Borrower</th><th>Loaned</th><th>Due</th><th></th></tr></thead><tbody>
 <?php foreach ($open as $o): $late = $o['due_on'] < date('Y-m-d'); ?>
 <tr><td><?= e($o['asset_tag'] . ' · ' . $o['name']) ?></td><td><?= e($o['borrower']) ?></td><td><?= e($o['loaned_on']) ?></td>
@@ -53,4 +52,4 @@ head('Loans'); ?>
 <?php foreach ($hist as $h): ?><tr><td><?= e($h['asset_tag'] . ' · ' . $h['name']) ?></td><td><?= e($h['borrower']) ?></td><td><?= e($h['returned_on']) ?></td></tr>
 <?php endforeach; if (!$hist): ?><tr><td colspan="3" class="muted">No returns yet.</td></tr><?php endif; ?>
 </tbody></table></div></div>
-<?php foot();
+<?php layout_end();

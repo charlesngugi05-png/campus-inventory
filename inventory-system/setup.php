@@ -13,12 +13,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Location: login.php'); exit;
     }
 }
-head('Setup', false); ?>
-<div class="card narrow"><h1>Create the admin account</h1>
-<p class="muted">This page only works once. After this, sign in on the login page.</p>
+auth_start('Setup', 'Create the admin account', 'This page only works once. Afterwards, sign in on the login page.'); ?>
 <?php if ($err): ?><p class="alert err"><?= e($err) ?></p><?php endif; ?>
 <form method="post"><?= csrf_field() ?>
 <label>Username<input name="username" required autocomplete="username"></label>
 <label>Password (8+ characters)<input type="password" name="password" required autocomplete="new-password"></label>
-<button>Create admin</button></form></div>
-<?php foot();
+<button class="btn">Create admin</button></form>
+<?php auth_end();
